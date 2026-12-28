@@ -7,12 +7,12 @@
 <p align="center">
   <strong>J</strong>S URL <strong>R</strong>econ <strong>List</strong><br />
   Nuxt · Vue · Next · Node 페이지에서 URL·라우트·API 경로를 추출하는<br />
-  Chrome Extension (Manifest V3)
+  Chrome / Firefox Extension (Manifest V3)
 </p>
 
 <p align="center">
   <a href="https://github.com/KaiHT-Ladiant/JRList/releases"><img alt="Release" src="https://img.shields.io/github/v/release/KaiHT-Ladiant/JRList?include_prereleases&label=release" /></a>
-  <a href="https://img.shields.io/badge/version-1.3.3-blue.svg"><img alt="Version" src="https://img.shields.io/badge/version-1.3.3-blue.svg" /></a>
+  <a href="https://img.shields.io/badge/version-1.4.0-blue.svg"><img alt="Version" src="https://img.shields.io/badge/version-1.4.0-blue.svg" /></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <a href="./PRIVACY.md"><img alt="Privacy" src="https://img.shields.io/badge/privacy-policy-important" /></a>
 </p>
@@ -32,7 +32,11 @@
 
 ---
 
-## 1.3.3 변경점
+## 1.4.0 변경점
+
+- Firefox 지원 (Firefox 140 이상), Firefox 전용 패키지 제공
+
+### 1.3.3
 
 - SVG/VML 도형 path 오탐 제거 (`/m,l,21600r21600,...` 등)
 
@@ -84,6 +88,16 @@ cd JRList
 2. **개발자 모드** ON
 3. **압축해제된 확장 프로그램을 로드합니다** → 저장소 루트 선택
 
+### Firefox
+
+1. `python3 scripts/pack_firefox.py`로 빌드하거나 [Releases](https://github.com/KaiHT-Ladiant/JRList/releases)에서 `JRList-firefox.zip`을 받아 압축을 풉니다.
+2. `about:debugging#/runtime/this-firefox`를 엽니다.
+3. **임시 부가 기능 로드…**를 누르고 `dist/firefox/manifest.json`(또는 압축을 푼 폴더의 `manifest.json`)을 선택합니다.
+
+임시 부가 기능은 Firefox를 재시작하면 제거됩니다. 일반 Firefox에 영구적으로 설치하려면 Mozilla의 서명이 필요합니다. `JRList-firefox.zip`을 [Firefox Add-ons](https://addons.mozilla.org/developers/)에 업로드하여 서명받고 배포할 수 있습니다.
+
+Firefox에서 대상 웹사이트 접근 권한이 없으면 `about:addons` → **JRList** → **권한**에서 웹사이트 접근을 허용하세요.
+
 ### Releases
 
 [Releases](https://github.com/KaiHT-Ladiant/JRList/releases)에서 다운로드합니다.
@@ -92,6 +106,7 @@ cd JRList
 |------|------|
 | `JRList.zip` | **Chrome Web Store** 업로드 / 로컬 압축해제 |
 | `JRList.crx` | 로컬 패키징 테스트용 |
+| `JRList-firefox.zip` | Firefox Add-ons 업로드 / 임시 설치 |
 
 > 로컬 `.crx`는 Web Store 서명이 없어 **`CRX_REQUIRED_PROOF_MISSING`** 이 날 수 있습니다. [Chrome Web Store](https://chromewebstore.google.com/detail/jrlist/hnpipndkccnolpkngcbkdangkcgpidgp) 게시본 또는 **압축해제 로드**를 권장합니다.
 
@@ -132,12 +147,16 @@ cd JRList
 ```bash
 py -m pip install cryptography
 py scripts/pack_crx.py
+
+# Firefox (Python 표준 라이브러리만 사용)
+py scripts/pack_firefox.py
 ```
 
 | 출력 | 설명 |
 |------|------|
 | `dist/JRList.zip` | 확장 패키지 (**Chrome Web Store 업로드용**) |
 | `dist/JRList.crx` | 로컬 서명 CRX3 |
+| `dist/JRList-firefox.zip` | Firefox 패키지 (**Firefox Add-ons 업로드용**) |
 | `keys/extension.pem` | 서명키 — **커밋/공유 금지** |
 
 ---
@@ -158,6 +177,7 @@ JRList/
 ├── assets/cover.png
 ├── scripts/
 │   ├── pack_crx.py
+│   ├── pack_firefox.py
 │   ├── generate_icons.py
 │   └── prepare_store_assets.py
 ├── PRIVACY.md

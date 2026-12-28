@@ -1,8 +1,8 @@
 # Privacy Policy — JRList
 
-**Last updated:** 2026-08-07
+**Last updated:** 2026-12-28
 
-JRList (“the Extension”) is a Chrome extension that helps authorized users extract URLs, routes, and API-related paths from web pages (including Nuxt.js, Vue.js, and Next.js sites) for security research and frontend reconnaissance.
+JRList (“the Extension”) is a Chrome and Firefox extension that helps authorized users extract URLs, routes, and API-related paths from web pages (including Nuxt.js, Vue.js, and Next.js sites) for security research and frontend reconnaissance.
 
 ## Data we collect
 
@@ -26,7 +26,7 @@ JRList **does not** collect, transmit, sell, or share personal data with the dev
 ## User control
 
 - Scanning runs only when you click **Scan**.
-- You can remove the Extension at any time from `chrome://extensions`.
+- You can remove the Extension at any time from `chrome://extensions` or Firefox `about:addons`.
 - Clearing browser data / removing the Extension removes local session results.
 
 ## Intended use

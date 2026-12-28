@@ -371,7 +371,7 @@
 
     await chrome.scripting.executeScript({
       target: { tabId },
-      files: ["lib/url-parser.js", "content/content.js"],
+      files: ["/lib/url-parser.js", "/content/content.js"],
     });
 
     // listener registration race 방지
@@ -392,9 +392,10 @@
       const injected = await chrome.scripting.executeScript({
         target: { tabId },
         world: "MAIN",
-        files: ["lib/page-bridge.js"],
+        files: ["/lib/page-bridge.js"],
       });
       let result = injected?.[0]?.result;
+      if (typeof result === "string") result = JSON.parse(result);
       if (result && typeof result === "object") return result;
     } catch (err) {
       console.warn("[JRList] MAIN file harvest failed", err);
@@ -479,17 +480,18 @@
               nextMeta.page = nd.page || null;
             }
           } catch (_) {}
-          return {
+          return JSON.stringify({
             framework,
             payloads,
             routes: [],
             nextMeta,
             origin: location.origin,
             href: location.href,
-          };
+          });
         },
       });
-      const result = fallback?.[0]?.result;
+      let result = fallback?.[0]?.result;
+      if (typeof result === "string") result = JSON.parse(result);
       if (result && typeof result === "object") return result;
     } catch (err) {
       console.warn("[JRList] MAIN fallback harvest failed", err);
@@ -503,7 +505,7 @@
     try {
       const tab = await getActiveTab();
       if (!tab?.id) throw new Error("활성 탭을 찾을 수 없습니다.");
-      if (!tab.url || /^(chrome|edge|about|chrome-extension|devtools):/i.test(tab.url)) {
+      if (!tab.url || /^(chrome|edge|about|chrome-extension|moz-extension|devtools):/i.test(tab.url)) {
         throw new Error("시스템/확장 페이지는 스캔할 수 없습니다.");
       }
 

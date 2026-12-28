@@ -6,13 +6,13 @@
 
 <p align="center">
   <strong>J</strong>S URL <strong>R</strong>econ <strong>List</strong><br />
-  Chrome Extension (Manifest V3) that extracts URLs, routes, and API paths from<br />
+  Chrome / Firefox Extension (Manifest V3) that extracts URLs, routes, and API paths from<br />
   <strong>Nuxt</strong> · <strong>Vue</strong> · <strong>Next</strong> · <strong>Node</strong> pages
 </p>
 
 <p align="center">
   <a href="https://github.com/KaiHT-Ladiant/JRList/releases"><img alt="Release" src="https://img.shields.io/github/v/release/KaiHT-Ladiant/JRList?include_prereleases&label=release" /></a>
-  <a href="https://img.shields.io/badge/version-1.3.3-blue.svg"><img alt="Version" src="https://img.shields.io/badge/version-1.3.3-blue.svg" /></a>
+  <a href="https://img.shields.io/badge/version-1.4.0-blue.svg"><img alt="Version" src="https://img.shields.io/badge/version-1.4.0-blue.svg" /></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <a href="./PRIVACY.md"><img alt="Privacy" src="https://img.shields.io/badge/privacy-policy-important" /></a>
 </p>
@@ -32,7 +32,11 @@ Helper for **authorized** penetration testing, bug bounty, and frontend recon.
 
 ---
 
-## What's new in 1.3.3
+## What's new in 1.4.0
+
+- Firefox support (Firefox 140 or later), with a separate Firefox package
+
+### 1.3.3
 
 - Filter SVG/VML drawing-path junk mistaken for URLs (`/m,l,21600r21600,...`)
 
@@ -84,6 +88,16 @@ cd JRList
 2. Enable **Developer mode**
 3. **Load unpacked** → select this repository root (`manifest.json`)
 
+### Firefox
+
+1. Build with `python3 scripts/pack_firefox.py`, or extract `JRList-firefox.zip` from [Releases](https://github.com/KaiHT-Ladiant/JRList/releases).
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and select `dist/firefox/manifest.json` (or `manifest.json` in the extracted ZIP).
+
+Temporary add-ons are removed when Firefox restarts. Permanent installation in standard Firefox requires a Mozilla-signed add-on. Upload `JRList-firefox.zip` to [Firefox Add-ons](https://addons.mozilla.org/developers/) for signing and distribution.
+
+If Firefox has not granted access to the target website, open `about:addons`, select **JRList**, and allow website access under **Permissions**.
+
 ### Releases
 
 Download from [Releases](https://github.com/KaiHT-Ladiant/JRList/releases).
@@ -92,6 +106,7 @@ Download from [Releases](https://github.com/KaiHT-Ladiant/JRList/releases).
 |----------|-----|
 | `JRList.zip` | **Chrome Web Store** package upload / unpack locally |
 | `JRList.crx` | Local packaging tests only |
+| `JRList-firefox.zip` | Firefox Add-ons package upload / temporary installation |
 
 > Local `.crx` files are not Web Store–signed. Chrome may show **`CRX_REQUIRED_PROOF_MISSING`**. Prefer the [Chrome Web Store](https://chromewebstore.google.com/detail/jrlist/hnpipndkccnolpkngcbkdangkcgpidgp) listing or **Load unpacked**.
 
@@ -132,12 +147,16 @@ Download from [Releases](https://github.com/KaiHT-Ladiant/JRList/releases).
 ```bash
 py -m pip install cryptography
 py scripts/pack_crx.py
+
+# Firefox (Python standard library only)
+py scripts/pack_firefox.py
 ```
 
 | Output | Description |
 |--------|-------------|
 | `dist/JRList.zip` | Extension package (**upload this to Chrome Web Store**) |
 | `dist/JRList.crx` | Locally signed CRX3 |
+| `dist/JRList-firefox.zip` | Firefox package (**upload this to Firefox Add-ons**) |
 | `keys/extension.pem` | Signing key — **never commit or share** |
 
 ---
@@ -158,6 +177,7 @@ JRList/
 ├── assets/cover.png
 ├── scripts/
 │   ├── pack_crx.py
+│   ├── pack_firefox.py
 │   ├── generate_icons.py
 │   └── prepare_store_assets.py
 ├── PRIVACY.md
